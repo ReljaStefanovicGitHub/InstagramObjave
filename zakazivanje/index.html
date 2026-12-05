@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Igor Vida — individualni fudbalski trening, Bačka Topola">
+  <meta name="theme-color" content="#07080b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>Igor Vida</title>
+</head>
+<body>
+  <div class="header-wrap" id="siteHeader">
+    <header class="site-header">
+      <div class="header-shell">
+        <button type="button" class="menu-btn" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-haspopup="true">
+          <span class="menu-btn-label">Meni</span>
+          <span class="menu-btn-icon" aria-hidden="true"></span>
+        </button>
+        <div class="header-inner">
+          <a class="wordmark" href="#pocetna" id="navBrand">Igor Vida</a>
+          <a class="header-cta" href="#rezervacija" id="navCta">Termin</a>
+        </div>
+      </div>
+    </header>
+    <nav class="nav nav-drawer" id="navMenu" aria-label="Glavna navigacija" aria-hidden="true">
+      <a href="#rad">Trening</a>
+      <a href="#trener">O meni</a>
+      <a href="#program">Cene</a>
+      <a href="#rezervacija" class="nav-book">Termin</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+  <div class="nav-backdrop hidden" id="navBackdrop" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero" id="pocetna" aria-labelledby="heroHeadline">
+      <div class="hero-shell">
+        <div class="hero-content">
+          <p class="hero-kicker reveal" data-reveal id="heroKicker"></p>
+          <h1 class="hero-title reveal" data-reveal id="heroHeadline"></h1>
+          <p class="hero-lead reveal" data-reveal id="heroSub"></p>
+          <p class="hero-badge reveal" data-reveal id="heroBadge"></p>
+          <p class="hero-period reveal" data-reveal id="heroPeriod"></p>
+          <div class="hero-actions reveal" data-reveal>
+            <a class="btn btn-solid btn-lg" href="#rezervacija" id="heroCtaBook"></a>
+            <a class="btn btn-line btn-lg" href="#kontakt" id="heroCtaContact"></a>
+          </div>
+          <p class="hero-trust reveal" data-reveal id="factLine"></p>
+          <p class="hero-foot reveal" data-reveal>
+            <span id="heroTag"></span><span class="hero-dot">·</span><span id="heroHandle"></span>
+          </p>
+          <aside class="hero-panel reveal" data-reveal aria-label="Brza rezervacija">
+            <div class="hero-panel-text">
+              <span class="hero-panel-label" id="ticketLabel"></span>
+              <span class="hero-panel-hint" id="ticketPriceHint"></span>
+            </div>
+            <a class="btn btn-solid" href="#rezervacija" id="ticketCta"></a>
+          </aside>
+        </div>
+        <div class="hero-visual reveal" data-reveal>
+          <figure class="hero-frame" id="heroBg">
+            <img class="hero-photo-img" id="heroImage" src="" alt="" width="900" height="1100" decoding="async" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="human-block">
+      <blockquote class="igor-note reveal" data-reveal>
+        <p id="igorNote"></p>
+        <footer>— Igor</footer>
+      </blockquote>
+    </div>
+
+    <section class="section section-rad" id="rad" aria-labelledby="radTitle">
+      <div class="section-head section-head-split">
+        <div>
+          <h2 class="section-title" id="radTitle">Šta radimo na treningu</h2>
+        </div>
+        <p class="section-deck" id="radDeck"></p>
+      </div>
+      <div class="rad-layout">
+        <div class="focus-list" id="pillars"></div>
+        <figure class="field-shot reveal" data-reveal>
+          <img id="fieldImage" src="" alt="" width="680" height="850" loading="lazy" decoding="async">
+          <figcaption id="fieldCaption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-trainer" id="trener" aria-labelledby="trainerHeading">
+      <div class="trainer-layout">
+        <div class="trainer-visual reveal" data-reveal>
+          <div class="trainer-frame" id="trainerPhoto"><span id="trainerInitials">IV</span></div>
+          <ul class="trainer-tags" id="trainerCreds"></ul>
+        </div>
+        <div class="trainer-body">
+          <h2 class="section-title" id="trainerHeading"><span id="trainerTitle">Ko sam</span></h2>
+          <p class="trainer-name" id="trainerName"></p>
+          <p class="trainer-intro" id="trainerIntro"></p>
+          <blockquote class="trainer-quote" id="trainerStory"></blockquote>
+          <div class="trainer-cols">
+            <div>
+              <h3 class="micro-label">Najčešće radim na</h3>
+              <ul class="dash-list" id="trainerFocus"></ul>
+            </div>
+            <div>
+              <h3 class="micro-label">Za koga</h3>
+              <p class="trainer-audience" id="trainerAudience"></p>
+              <a class="text-link hidden" id="trainerIg" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-program" id="program" aria-labelledby="programTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="programTitle">Cene</h2>
+        <p class="section-deck narrow" id="sitePricingNote"></p>
+      </div>
+      <div class="program-shell">
+        <div class="tab-bar" role="tablist" aria-label="Paketi" id="programTabs"></div>
+        <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+        <div class="tab-panels" id="programPanels"></div>
+      </div>
+      <ol class="process-row" id="processList"></ol>
+    </section>
+
+    <section class="section section-book" id="rezervacija" aria-labelledby="offerTitle">
+      <div class="book-grid">
+        <div class="book-intro reveal" data-reveal>
+          <h2 class="section-title" id="offerTitle">Zauzmite termin</h2>
+          <p class="section-deck" id="offerSub"></p>
+          <p class="book-alert" id="offerNote"></p>
+          <p class="book-pay" id="bookPaymentNote"></p>
+          <nav class="steps" aria-label="Koraci rezervacije">
+            <span class="step on" id="step1">Termin</span>
+            <span class="step" id="step2">Podaci</span>
+            <span class="step" id="step3">Gotovo</span>
+          </nav>
+        </div>
+        <div class="book-panels">
+          <div class="panel card" id="panel1">
+            <div class="week-nav">
+              <button type="button" class="icon-btn" id="weekPrev" aria-label="Prethodna nedelja">←</button>
+              <span class="week-label" id="weekLabel"></span>
+              <button type="button" class="icon-btn" id="weekNext" aria-label="Sledeća nedelja">→</button>
+            </div>
+            <p class="hint" id="slotHint">Slobodni termini nisu precrtani.</p>
+            <div class="slots" id="slots"></div>
+            <p class="slot-price-reveal hidden" id="slotPriceBox" aria-live="polite"></p>
+            <p class="err-msg" id="err-slot">Izaberite vreme.</p>
+            <button type="button" class="btn btn-solid" id="toStep2">Dalje</button>
+          </div>
+          <div class="panel card hidden" id="panel2">
+            <div class="summary">
+              <span class="summary-label">Termin</span>
+              <span id="sumSlot">—</span>
+              <span class="summary-price" id="sumPrice"></span>
+            </div>
+            <form id="bookingForm" novalidate>
+              <div class="field">
+                <label for="parentName">Roditelj / staratelj *</label>
+                <input id="parentName" name="parentName" autocomplete="name" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="athleteName">Sportista *</label>
+                  <input id="athleteName" name="athleteName" required>
+                </div>
+                <div class="field">
+                  <label for="age">Godine *</label>
+                  <input id="age" name="age" type="number" min="6" max="18" inputmode="numeric" required>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Telefon *</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email">
+                </div>
+              </div>
+              <div class="field">
+                <label for="note">Napomena</label>
+                <textarea id="note" name="note" rows="3" placeholder="Povreda, klub, željeni fokus…"></textarea>
+              </div>
+            <label class="check">
+                <input type="checkbox" id="consent" required>
+                <span id="consentText"></span>
+              </label>
+              <p class="err-msg" id="formErr"></p>
+              <div class="form-actions">
+                <button type="button" class="btn btn-line" id="back1">Nazad</button>
+                <button type="submit" class="btn btn-solid" id="submitBtn">Pošalji rezervaciju</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel card hidden success" id="panel3">
+            <p class="success-mark" aria-hidden="true">✓</p>
+            <h3 class="success-title">Hvala — rezervacija je primljena</h3>
+            <p class="success-body">Termin: <strong id="doneSlot"></strong><br>Sportista: <strong id="doneName"></strong></p>
+            <p class="success-meta" id="donePaymentHint"></p>
+            <p class="hint">Javiću vam se da potvrdim termin. Ako žurite, možete i direktno na WhatsApp.</p>
+            <a class="btn btn-solid hidden" id="doneWa" target="_blank" rel="noopener noreferrer">Pošalji Igoru na WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faqTitle">
+      <div class="faq-layout">
+        <div>
+          <h2 class="section-title" id="faqTitle">Pitanja</h2>
+          <p class="section-deck" id="faqDeck"></p>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="kontakt" aria-labelledby="contactTitle">
+      <div class="contact-block">
+        <h2 class="section-title" id="contactTitle">Kontakt</h2>
+        <p class="contact-human" id="contactHuman"></p>
+        <dl class="contact-dl">
+          <div><dt>Lokacija</dt><dd id="contactLoc"></dd></div>
+          <div><dt>Telefon</dt><dd><a id="contactPhone" href="#"></a></dd></div>
+          <div><dt>Email</dt><dd><a id="contactEmail" href="#"></a></dd></div>
+          <div><dt>Instagram</dt><dd><a id="contactIg" href="#" target="_blank" rel="noopener noreferrer"></a></dd></div>
+        </dl>
+        <div class="contact-btns">
+          <a class="btn btn-solid hidden" id="waAlt" target="_blank" rel="noopener noreferrer">Napiši na WhatsApp</a>
+          <a class="btn btn-line" href="tel:0692002320">Pozovi 069 200 2320</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><span id="footBrand"></span> — <span id="footLoc"></span></p>
+    <p class="foot-meta" id="footNote"></p>
+    <p class="foot-copy">© <span id="footYear"></span> · Igor Vida</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="motion.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

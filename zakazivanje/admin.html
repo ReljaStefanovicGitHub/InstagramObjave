@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rezervacije — admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:Inter,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:24px}
+    h1{font-size:1.25rem}
+  .muted{color:#94a3b8;font-size:14px;margin-bottom:20px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{border-bottom:1px solid #334155;padding:10px 8px;text-align:left;vertical-align:top}
+    th{color:#94a3b8;font-weight:600}
+    .empty{padding:40px;text-align:center;color:#64748b}
+    button{font:inherit;padding:6px 10px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#fff;cursor:pointer}
+  </style>
+</head>
+<body>
+  <h1>Rezervacije</h1>
+  <p class="muted">Lokalno samo dok radi <code>npm start</code>. Ne deli ovu stranicu javno bez zaštite lozinkom.</p>
+  <div id="out"><p class="empty">Učitavanje…</p></div>
+  <script>
+    const out = document.getElementById("out");
+    fetch("/api/bookings").then(r => r.json()).then(data => {
+      const list = (data.bookings || []).slice().reverse();
+      if(!list.length){
+        out.innerHTML = "<p class=\"empty\">Nema rezervacija.</p>";
+        return;
+      }
+      out.innerHTML = `<table>
+        <thead><tr><th>Termin</th><th>Sportista</th><th>Cena</th><th>Kontakt</th><th>Status</th><th>Datum prijave</th></tr></thead>
+        <tbody>${list.map(b => `<tr>
+          <td>${esc(b.slotLabel || b.slotId)}</td>
+          <td>${esc(b.athleteName)} (${esc(b.age)} g.)<br><small>Roditelj: ${esc(b.parentName)}</small></td>
+          <td>${esc(b.sessionPrice || "—")}</td>
+          <td>${esc(b.phone)}<br>${esc(b.email || "")}</td>
+          <td>${esc(b.status)}</td>
+          <td>${esc(new Date(b.createdAt).toLocaleString("sr"))}</td>
+        </tr>`).join("")}</tbody></table>`;
+    }).catch(() => { out.innerHTML = "<p class=\"empty\">Server nije dostupan. Pokreni npm start u folderu zakazivanje.</p>"; });
+    function esc(s){ return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  </script>
+</body>
+</html>

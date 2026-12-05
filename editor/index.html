@@ -1,0 +1,280 @@
+﻿<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Studio objave</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="editor.css">
+<script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js"></script>
+<script src="slike.js"></script>
+<script src="editor-meta.js"></script>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+<h1>Studio objave · 1080×1350</h1>
+<select id="projectSelect" class="top-select"></select>
+<button type="button" id="projectNew">+</button>
+<span class="save-dot saved" id="saveDot"></span>
+<button type="button" id="btnUndo">↶</button>
+<button type="button" id="btnRedo">↷</button>
+<span class="sep"></span>
+<button type="button" id="alignMainX">Centar H</button>
+<button type="button" id="alignMainY">Centar V</button>
+<label class="chk"><input type="checkbox" data-k="snapOn"> Snap</label>
+<label class="chk"><input type="checkbox" id="editMode" checked> Klik / povuci</label>
+<button type="button" class="primary" id="dl">Izvezi</button>
+</header>
+
+<aside class="left-rail">
+<div class="rail-head">Slojevi</div>
+<div class="layer-list" id="layerList"></div>
+<div class="rail-head">Dodaj element</div>
+<div class="add-grid">
+<button type="button" class="add-chip" id="addText">Tekst</button>
+<button type="button" class="add-chip" id="addLine">Linija</button>
+<button type="button" class="add-chip" id="addRect">Pravougaonik</button>
+<button type="button" class="add-chip" id="addSquare">Kvadrat</button>
+<button type="button" class="add-chip" id="addCircle">Krug</button>
+</div>
+<div class="rail-head">Teme</div>
+<div class="theme-grid" id="themeGrid"></div>
+</aside>
+
+<div class="center-col">
+<div class="stage-toolbar">
+<label class="chk"><input type="checkbox" id="gridToggle"> Mreža</label>
+<label class="chk"><input type="checkbox" id="safeToggle"> Sigurna zona</label>
+<label class="chk" title="Kad ti središte elementa dođe na središte objave — krst + krug"><input type="checkbox" id="guidesToggle" checked> Centar elementa = centar objave</label>
+<span class="sp"></span>
+<span>Pregled <b id="zoomLbl">—</b></span>
+<input type="range" id="zoomSlider" min="0" max="250" value="0">
+<button type="button" id="resetView" title="Vrati pogled u centar">Reset pogleda</button>
+<span class="pan-hint">Desni klik = pomeri · Alt + točkić = zum</span>
+</div>
+<div class="stage" id="stage">
+<div class="scaler" id="scaler">
+<div class="post" id="post">
+<div class="wrap wl layer-hit" data-pick="wrap-l" id="wrap-l"><img id="il" alt=""><div class="fl"></div></div>
+<div class="wrap wr layer-hit" data-pick="wrap-r" id="wrap-r"><img id="ir" alt=""><div class="fl"></div></div>
+<div class="shade layer-hit" data-pick="shade" id="shade"></div>
+<div class="vignette" id="vignette"></div>
+<img class="logo-img layer-hit" data-pick="logo-layer" id="logo-img" alt="">
+<div class="part layer-hit" data-pick="part-name" id="part-name"><div class="name" id="o-name"></div></div>
+<div class="part layer-hit" data-pick="part-sub" id="part-sub"><div class="sub" id="o-sub"></div></div>
+<div class="part layer-hit" data-pick="part-handle" id="part-handle"><div class="handle" id="o-handle"></div></div>
+<div class="part layer-hit" data-pick="part-bar" id="part-bar"><div class="bar" id="o-bar"></div></div>
+<div class="part layer-hit" data-pick="part-title" id="part-title"><h1 class="title" id="o-title"></h1></div>
+<div class="part layer-hit" data-pick="part-cred" id="part-cred"><div class="cred" id="o-cred"></div></div>
+<div class="part layer-hit" data-pick="part-items" id="part-items"><div class="items" id="o-items"></div></div>
+<div class="part layer-hit" data-pick="part-btn" id="part-btn"><div class="btn" id="o-btn"></div></div>
+<div class="part layer-hit" data-pick="part-when" id="part-when"><div class="when" id="o-when"></div></div>
+<div class="part layer-hit foot-part" data-pick="part-foot1" id="part-foot1"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="o-f1"></span></span></div>
+<div class="part layer-hit foot-part" data-pick="part-foot2" id="part-foot2"><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14c3 0 5 2 5 5"/></svg><span id="o-f2"></span></span></div>
+<div class="part layer-hit foot-part" data-pick="part-foot3" id="part-foot3"><span class="fi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg><span id="o-f3"></span></span></div>
+<div id="custom-host"></div>
+<div id="xfm-box" class="xfm-box hidden" aria-hidden="true">
+<div class="xfm-frame"></div>
+<div class="xfm-h rot" data-h="rot" title="Rotacija"></div>
+<div class="xfm-h nw" data-h="nw"></div>
+<div class="xfm-h ne" data-h="ne"></div>
+<div class="xfm-h sw" data-h="sw"></div>
+<div class="xfm-h se" data-h="se"></div>
+<div class="xfm-h n" data-h="n"></div>
+<div class="xfm-h s" data-h="s"></div>
+<div class="xfm-h w" data-h="w"></div>
+<div class="xfm-h e" data-h="e"></div>
+</div>
+<div class="grid-ov" id="gridOv"></div>
+<div class="center-guide" id="centerGuide"></div>
+<div class="snap-guides" id="snapGuides" aria-hidden="true"><div class="snap-v" id="snapV"></div><div class="snap-h" id="snapH"></div><div class="snap-center-badge" id="snapCenterBadge" title="Centar elementa = centar objave"></div></div>
+<div class="safe-ov" id="safeOv"></div>
+</div>
+</div>
+</div>
+</div>
+
+<aside class="inspector">
+<input type="search" id="searchSettings" class="search" placeholder="Pretraži podešavanja…">
+<div class="insp-scroll" id="inspectorScroll">
+
+<details class="acc open" data-tags="izvoz" id="sec-themes"><summary>Izvoz slike</summary><div class="acc-body">
+<p class="hint">PNG za Instagram. 2× = oštrije za štampu / Stories crop.</p>
+<div class="field"><label>Format</label><select id="exportFormat"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></div>
+<div class="field"><label class="row"><span>Skala</span><b data-v="exportScale">1</b>x</label><input type="range" data-k="exportScale" min="1" max="3" step="1"></div>
+<div class="field"><label class="row"><span>JPEG kvalitet</span><b data-v="exportJpgQ">0.92</b></label><input type="range" data-k="exportJpgQ" min="0.6" max="1" step="0.02"></div>
+</div></details>
+
+<details class="acc open" data-tags="tekst zaglavlje ime" id="sec-text-top"><summary>Zaglavlje</summary><div class="acc-body">
+<div class="field"><label>Ime</label><input type="text" data-k="name"></div>
+<div class="field"><label>Podnaslov</label><input type="text" data-k="sub"></div>
+<div class="field"><label>Instagram</label><input type="text" data-k="handle"></div>
+<div class="field"><label class="row"><span>Ime px</span><b data-v="nameSize">44</b></label><input type="range" data-k="nameSize" min="24" max="72"></div>
+<div class="field"><label class="row"><span>Podnaslov px</span><b data-v="subSize">21</b></label><input type="range" data-k="subSize" min="12" max="36"></div>
+<div class="field"><label class="row"><span>Handle px</span><b data-v="handleSize">21</b></label><input type="range" data-k="handleSize" min="12" max="32"></div>
+<div class="field"><label class="row"><span>Razmak imena</span><b data-v="nameTrack">2</b></label><input type="range" data-k="nameTrack" min="0" max="8"></div>
+<div class="field row"><input type="color" data-k="nameColor"><span>Boja imena</span></div>
+</div></details>
+
+<details class="acc open" data-tags="naslov glavni sloj" id="sec-text-title"><summary>Glavni naslov</summary><div class="acc-body">
+<p class="hint">Poseban sloj na platnu — pomeraj i širina nezavisno od teksta ispod.</p>
+<div class="field"><label>Naslov</label><textarea data-k="title" rows="3"></textarea></div>
+<div class="field"><label>Font naslova</label><select data-k="titleFont"><option value="Oswald">Oswald</option><option value="Inter">Inter</option></select></div>
+<div class="field"><label class="row"><span>Naslov px</span><b data-v="tsize">80</b></label><input type="range" data-k="tsize" min="40" max="128"></div>
+<div class="field"><label class="row"><span>Debljina</span><b data-v="titleWeight">700</b></label><input type="range" data-k="titleWeight" min="400" max="800" step="100"></div>
+<div class="field"><label class="row"><span>Razmak slova</span><b data-v="titleTrack">0</b></label><input type="range" data-k="titleTrack" min="-2" max="12"></div>
+<div class="field"><label class="row"><span>Visina reda</span><b data-v="titleLh">1</b></label><input type="range" data-k="titleLh" min="0.8" max="1.35" step="0.01"></div>
+<div class="toggles">
+<label><input type="checkbox" data-k="titleUpper"> Velika slova</label>
+<label><input type="checkbox" data-k="titleShadow"> Senka naslova</label>
+<label class="chk"><input type="checkbox" data-k="showTitle"> Prikaži sloj naslova</label>
+</div>
+</div></details>
+
+<details class="acc open" data-tags="kvalifikacije ispod naslova sloj" id="sec-text-cred"><summary>Ispod naslova</summary><div class="acc-body">
+<p class="hint">Odvojen sloj od naslova — svoj položaj i širina na objavi.</p>
+<div class="field"><label>Tekst</label><textarea data-k="cred" rows="3"></textarea></div>
+<div class="field"><label class="row"><span>Font px</span><b data-v="credSize">22</b></label><input type="range" data-k="credSize" min="14" max="36"></div>
+<div class="field"><label class="row"><span>Visina reda</span><b data-v="credLh">1.55</b></label><input type="range" data-k="credLh" min="1" max="2" step="0.05"></div>
+<label class="chk"><input type="checkbox" data-k="bodyShadow"> Senka teksta</label>
+<label class="chk"><input type="checkbox" data-k="showCred"> Prikaži sloj</label>
+</div></details>
+
+<details class="acc" data-tags="stavke lista" id="sec-text-items"><summary>Stavke treninga</summary><div class="acc-body">
+<div class="field"><textarea data-k="items" rows="4"></textarea></div>
+<div class="field"><label>Znak ispred</label><input type="text" data-k="bulletChar" maxlength="3"></div>
+<div class="field"><label class="row"><span>Font px</span><b data-v="itemSize">23</b></label><input type="range" data-k="itemSize" min="14" max="36"></div>
+<div class="field"><label class="row"><span>Red visina</span><b data-v="itemLh">1.8</b></label><input type="range" data-k="itemLh" min="1.2" max="2.2" step="0.05"></div>
+<div class="field"><label class="row"><span>Kutija pad Y</span><b data-v="boxPadY">22</b></label><input type="range" data-k="boxPadY" min="4" max="56"></div>
+<div class="field"><label class="row"><span>Kutija pad X</span><b data-v="boxPadX">34</b></label><input type="range" data-k="boxPadX" min="8" max="72"></div>
+<div class="field"><label class="row"><span>Zaobljenje</span><b data-v="boxRad">8</b></label><input type="range" data-k="boxRad" min="0" max="32"></div>
+<div class="field"><label class="row"><span>Providnost</span><b data-v="boxBg">0.72</b></label><input type="range" data-k="boxBg" min="0" max="1" step="0.02"></div>
+<label class="chk"><input type="checkbox" data-k="showItems"> Prikaži kutiju</label>
+</div></details>
+
+<details class="acc" data-tags="dugme cta" id="sec-text-cta"><summary>Dugme</summary><div class="acc-body">
+<div class="field"><label>Tekst dugmeta</label><input type="text" data-k="btn"></div>
+<div class="field"><label>Ispod dugmeta</label><input type="text" data-k="when"></div>
+<div class="field"><label class="row"><span>Razmak ispod dugmeta</span><b data-v="whenGap">10</b>px</label><input type="range" data-k="whenGap" min="0" max="80" step="1" value="10"></div>
+<p class="hint">Razmak se meri od donje ivice dugmeta (ne od celog okvira). Prevuci sloj „Tekst ispod dugmeta” ili pomeri klizač.</p>
+<div class="field"><label class="row"><span>Font px</span><b data-v="btnSize">34</b></label><input type="range" data-k="btnSize" min="18" max="52"></div>
+<div class="field"><label class="row"><span>Pad Y</span><b data-v="btnPadY">22</b></label><input type="range" data-k="btnPadY" min="8" max="48"></div>
+<div class="field"><label class="row"><span>Pad X</span><b data-v="btnPadX">56</b></label><input type="range" data-k="btnPadX" min="20" max="120"></div>
+<div class="field"><label class="row"><span>Radius</span><b data-v="btnRad">6</b></label><input type="range" data-k="btnRad" min="0" max="48"></div>
+<div class="field"><label class="row"><span>Ivica px</span><b data-v="btnBorderW">0</b></label><input type="range" data-k="btnBorderW" min="0" max="6"></div>
+<label class="chk"><input type="checkbox" data-k="showWhen"> Tekst ispod</label>
+</div></details>
+
+<details class="acc" data-tags="podnožje footer" id="sec-text-foot"><summary>Podnožje</summary><div class="acc-body">
+<div class="field"><label>Lokacija</label><input type="text" data-k="f1"></div>
+<div class="field"><label>Publika</label><input type="text" data-k="f2"></div>
+<div class="field"><label>Fokus</label><input type="text" data-k="f3"></div>
+<div class="field"><label class="row"><span>Font px</span><b data-v="footSize">18</b></label><input type="range" data-k="footSize" min="10" max="26"></div>
+<label class="chk"><input type="checkbox" data-k="showIcons"> Ikone</label>
+<label class="chk"><input type="checkbox" data-k="showFoot"> Prikaži</label>
+</div></details>
+
+<details class="acc" data-tags="raspored layout pozicija" id="sec-layout"><summary>Raspored</summary><div class="acc-body">
+<p class="hint">Uključi „Klik / povuci” i prevuci blok na objavi. Strelicama fino (Shift = 10px).</p>
+<div class="field"><label class="row"><span>Top Y</span><b data-v="topY">64</b></label><input type="range" data-k="topY" min="20" max="200"></div>
+<div class="field"><label class="row"><span>Bočni pad</span><b data-v="topPad">70</b></label><input type="range" data-k="topPad" min="24" max="140"></div>
+<div class="field"><label class="row"><span>Linija · Y</span><b data-v="tpos">290</b></label><input type="range" data-k="tpos" min="100" max="650"></div>
+<div class="field"><label class="row"><span>Linija · X</span><b data-v="mainX">540</b></label><input type="range" data-k="mainX" min="80" max="1000"></div>
+<div class="field"><label class="row"><span>Linija · zona W</span><b data-v="mainW">560</b></label><input type="range" data-k="mainW" min="60" max="1000"></div>
+<div class="field"><label>Linija · poravnanje</label><select data-k="mainAlign"><option value="center">Centar</option><option value="left">Levo</option><option value="right">Desno</option></select></div>
+<p class="hint">Naslov i tekst ispod imaju sopstvene slojeve — pomeraj ih na platnu ili u panelu „Dodatni elementi”.</p>
+<div class="field"><label class="row"><span>CTA od dna</span><b data-v="ctaBot">170</b></label><input type="range" data-k="ctaBot" min="80" max="400"></div>
+<div class="field"><label class="row"><span>Foot od dna</span><b data-v="footBot">58</b></label><input type="range" data-k="footBot" min="16" max="220"></div>
+<div class="field"><label class="row"><span>Linija širina</span><b data-v="barW">60</b></label><input type="range" data-k="barW" min="0" max="240"></div>
+<div class="field"><label class="row"><span>Linija visina</span><b data-v="barH">4</b></label><input type="range" data-k="barH" min="2" max="12"></div>
+<div class="field"><label class="row"><span>Razmak linije</span><b data-v="barGap">26</b></label><input type="range" data-k="barGap" min="0" max="60"></div>
+<label class="chk"><input type="checkbox" data-k="showBar"> Plava linija</label>
+</div></details>
+
+<details class="acc" data-tags="slike foto" id="sec-images"><summary>Fotografije</summary><div class="acc-body">
+<div class="field"><label>Leva</label><input type="file" accept="image/*" id="fl"></div>
+<div class="field"><label>Desna</label><input type="file" accept="image/*" id="fr"></div>
+<button type="button" class="mini-btn" id="swapImg">⇄ Zameni levo / desno</button>
+<p class="subh">Leva slika</p>
+<div class="field"><label class="row"><span>X</span><b data-v="lx">-330</b></label><input type="range" data-k="lx" min="-800" max="300"></div>
+<div class="field"><label class="row"><span>Y</span><b data-v="ly">0</b></label><input type="range" data-k="ly" min="-300" max="300"></div>
+<div class="field"><label class="row"><span>Zoom</span><b data-v="lh">1350</b></label><input type="range" data-k="lh" min="700" max="2600"></div>
+<div class="field"><label class="row"><span>Fokus X%</span><b data-v="lFocusX">50</b></label><input type="range" data-k="lFocusX" min="0" max="100"></div>
+<div class="field"><label class="row"><span>Gray</span><b data-v="lGray">0.15</b></label><input type="range" data-k="lGray" min="0" max="1" step="0.05"></div>
+<div class="field"><label class="row"><span>Kontrast</span><b data-v="lCon">1.05</b></label><input type="range" data-k="lCon" min="0.5" max="1.8" step="0.05"></div>
+<div class="field"><label class="row"><span>Svetlina</span><b data-v="lBright">1</b></label><input type="range" data-k="lBright" min="0.5" max="1.5" step="0.05"></div>
+<div class="field"><label class="row"><span>Alpha</span><b data-v="lOp">1</b></label><input type="range" data-k="lOp" min="0" max="1" step="0.02"></div>
+<label class="chk"><input type="checkbox" data-k="lFlip"> Ogledalo</label>
+<p class="subh">Desna slika</p>
+<div class="field"><label class="row"><span>X</span><b data-v="rx">-520</b></label><input type="range" data-k="rx" min="-1000" max="300"></div>
+<div class="field"><label class="row"><span>Y</span><b data-v="ry">-40</b></label><input type="range" data-k="ry" min="-300" max="300"></div>
+<div class="field"><label class="row"><span>Zoom</span><b data-v="rh">1700</b></label><input type="range" data-k="rh" min="700" max="2800"></div>
+<div class="field"><label class="row"><span>Fokus X%</span><b data-v="rFocusX">50</b></label><input type="range" data-k="rFocusX" min="0" max="100"></div>
+<div class="field"><label class="row"><span>Gray</span><b data-v="rGray">0.15</b></label><input type="range" data-k="rGray" min="0" max="1" step="0.05"></div>
+<div class="field"><label class="row"><span>Kontrast</span><b data-v="rCon">1.05</b></label><input type="range" data-k="rCon" min="0.5" max="1.8" step="0.05"></div>
+<div class="field"><label class="row"><span>Svetlina</span><b data-v="rBright">1</b></label><input type="range" data-k="rBright" min="0.5" max="1.5" step="0.05"></div>
+<div class="field"><label class="row"><span>Alpha</span><b data-v="rOp">1</b></label><input type="range" data-k="rOp" min="0" max="1" step="0.02"></div>
+<label class="chk"><input type="checkbox" data-k="rFlip"> Ogledalo</label>
+<label class="chk"><input type="checkbox" data-k="showLeft"> Leva</label>
+<label class="chk"><input type="checkbox" data-k="showRight"> Desna</label>
+<div class="field"><label class="row"><span>Kolona W</span><b data-v="wrapW">540</b></label><input type="range" data-k="wrapW" min="360" max="650"></div>
+<div class="field"><label class="row"><span>Fade L%</span><b data-v="fadeLEnd">88</b></label><input type="range" data-k="fadeLEnd" min="50" max="100"></div>
+<div class="field"><label class="row"><span>Fade R%</span><b data-v="fadeREnd">88</b></label><input type="range" data-k="fadeREnd" min="50" max="100"></div>
+</div></details>
+
+<details class="acc" data-tags="pozadina gradijent" id="sec-bg"><summary>Pozadina</summary><div class="acc-body">
+<div class="field"><label>Tip</label><select data-k="bgMode"><option value="radial">Radijalni</option><option value="solid">Puna boja</option><option value="linear">Linearni</option></select></div>
+<div class="field row"><input type="color" data-k="bg"><span>Tamna</span></div>
+<div class="field row"><input type="color" data-k="bgLight"><span>Svetlija</span></div>
+<div class="field"><label class="row"><span>Grad X</span><b data-v="gradX">50</b></label><input type="range" data-k="gradX" min="0" max="100"></div>
+<div class="field"><label class="row"><span>Grad Y</span><b data-v="gradY">40</b></label><input type="range" data-k="gradY" min="0" max="100"></div>
+<div class="field"><label class="row"><span>Overlay gore</span><b data-v="shadeTop">0.85</b></label><input type="range" data-k="shadeTop" min="0" max="1" step="0.02"></div>
+<div class="field"><label class="row"><span>Overlay dole</span><b data-v="shadeBot">0.95</b></label><input type="range" data-k="shadeBot" min="0" max="1" step="0.02"></div>
+<div class="field"><label class="row"><span>Vinjeta</span><b data-v="vignette">0.3</b></label><input type="range" data-k="vignette" min="0" max="1" step="0.05"></div>
+<label class="chk"><input type="checkbox" data-k="showShade"> Sloj zatamnjenja</label>
+</div></details>
+
+<details class="acc" data-tags="boje color" id="sec-colors"><summary>Boje</summary><div class="acc-body">
+<div class="field row"><input type="color" data-k="acc"><span>Akcent / dugme</span></div>
+<div class="field row"><input type="color" data-k="txt"><span>Tekst (globalno)</span></div>
+<div class="field row"><input type="color" data-k="btnTxt"><span>Tekst dugmeta</span></div>
+</div></details>
+
+<details class="acc" data-tags="logo watermark" id="sec-logo"><summary>Logo</summary><div class="acc-body">
+<label class="chk"><input type="checkbox" data-k="showLogo"> Prikaži logo</label>
+<div class="field"><label>Slika</label><input type="file" accept="image/*" id="fLogo"></div>
+<div class="field"><label class="row"><span>X</span><b data-v="logoX">80</b></label><input type="range" data-k="logoX" min="0" max="900"></div>
+<div class="field"><label class="row"><span>Y</span><b data-v="logoY">80</b></label><input type="range" data-k="logoY" min="0" max="1200"></div>
+<div class="field"><label class="row"><span>Širina</span><b data-v="logoW">120</b></label><input type="range" data-k="logoW" min="40" max="400"></div>
+<div class="field"><label class="row"><span>Alpha</span><b data-v="logoOp">1</b></label><input type="range" data-k="logoOp" min="0" max="1" step="0.02"></div>
+</div></details>
+
+<details class="acc" data-tags="dodatni element tekst linija kvadrat krug oblik transform" id="sec-extras"><summary>Dodatni elementi</summary><div class="acc-body">
+<p class="hint">Svaki deo objave je poseban sloj. Strelicama pomeriš; <b>Del</b> briše izabrano; Shift+strelica = 10px. Broj pored klizača — klikni i ukucaj vrednost.</p>
+<div id="transformPanel" class="transform-panel hidden">
+<div class="field"><label>Režim transformacije</label>
+<select id="transformMode"><option value="move">Okvir (pomeri / širina)</option><option value="free">Free transform</option><option value="distort">Distort</option></select></div>
+<p class="hint">Klik na tekst → plavi okvir. Levo/desno menja širinu; povuci unutar okvira za pomeranje.</p>
+<div class="field"><label class="row"><span>Rotacija °</span><b class="val-edit" id="tfRotLbl" data-tf-k="rot" title="Klikni za unos">0</b></label><input type="range" id="tfRot" min="-180" max="180" step="1" value="0"></div>
+<div class="field"><label class="row"><span>Skala X</span><b class="val-edit" id="tfSxLbl" data-tf-k="sx" title="Klikni za unos">1</b></label><input type="range" id="tfSx" min="0.2" max="3" step="0.02" value="1"></div>
+<div class="field"><label class="row"><span>Skala Y</span><b class="val-edit" id="tfSyLbl" data-tf-k="sy" title="Klikni za unos">1</b></label><input type="range" id="tfSy" min="0.2" max="3" step="0.02" value="1"></div>
+<button type="button" class="mini-btn" id="tfReset">Reset transformacije</button>
+</div>
+<div id="extraEditor"></div>
+</div></details>
+
+<details class="acc" data-tags="backup json šablon" id="sec-export"><summary>Backup i šabloni</summary><div class="acc-body">
+<button type="button" class="mini-btn" id="exportJson">Izvezi JSON</button>
+<div class="field"><label>Uvezi JSON</label><input type="file" accept=".json" id="importJson"></div>
+<div class="preset-row"><input type="text" id="presetName" placeholder="Ime šablona"><button type="button" id="savePreset">Sačuvaj</button></div>
+<div class="preset-list" id="presetList"></div>
+<button type="button" class="mini-btn danger" id="reset">Fabrički reset</button>
+</div></details>
+
+</div>
+<div class="insp-foot" id="selHint">Sloj: ceo dokument</div>
+</aside>
+</div>
+<script src="editor.js"></script>
+</body>
+</html>

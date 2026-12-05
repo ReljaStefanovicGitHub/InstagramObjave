@@ -1,0 +1,7 @@
+{
+  "name": "igor-vida-zakazivanje",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

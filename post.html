@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#050a16}
+.post{position:relative;width:1080px;height:1350px;font-family:Inter,Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 40%,#0c1a36 0%,#050a16 70%)}
+.wrap{position:absolute;top:0;height:1350px;width:560px;overflow:hidden}
+.wl{left:0}.wr{right:0}
+.wrap img{position:absolute;filter:grayscale(.15) contrast(1.05)}
+.wl img{height:1350px;top:0;left:-330px}
+.wr img{height:1700px;top:-40px;right:-520px}
+.wl::after,.wr::after{content:'';position:absolute;inset:0}
+.wl::after{background:linear-gradient(90deg,rgba(5,10,22,0) 30%,#050a16 82%)}
+.wr::after{background:linear-gradient(270deg,rgba(5,10,22,0) 30%,#050a16 82%)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,22,.85) 0%,rgba(5,10,22,0) 18%,rgba(5,10,22,0) 62%,rgba(5,10,22,.95) 82%,#050a16 100%)}
+.top{position:absolute;top:64px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:flex-start}
+.name{font-weight:800;font-size:44px;letter-spacing:2px;line-height:1}
+.sub{font-size:21px;margin-top:10px;opacity:.9}
+.handle{font-size:21px;font-weight:500;opacity:.8;margin-top:8px}
+.main{position:absolute;left:50%;transform:translateX(-50%);top:290px;width:560px;text-align:center}
+.bar{width:60px;height:4px;background:#1f6fe5;margin:0 auto 26px}
+h1{font-family:Oswald,'Arial Narrow',Impact,sans-serif;font-weight:700;font-size:80px;line-height:1;text-transform:uppercase;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.cred{margin-top:28px;font-size:22px;line-height:1.55;font-weight:500;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.items{margin:30px auto 0;display:inline-block;text-align:left;background:rgba(5,10,22,.72);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:22px 34px}
+.items div{font-size:23px;line-height:1.8;font-weight:500}
+.items div::before{content:"– ";color:#4a8ef5}
+.cta{position:absolute;left:0;right:0;bottom:170px;text-align:center}
+.btn{display:inline-block;background:#1f6fe5;font-family:Oswald,sans-serif;font-weight:500;font-size:34px;letter-spacing:2px;padding:22px 56px;border-radius:6px}
+.when{margin-top:20px;font-size:20px;opacity:.88}
+.foot{position:absolute;left:70px;right:70px;bottom:58px;border-top:1px solid rgba(255,255,255,.22);padding-top:24px;display:flex;justify-content:space-between;font-size:18px;opacity:.85}
+.foot span{display:flex;align-items:center;gap:10px}
+.foot svg{width:20px;height:20px;stroke:#4a8ef5;fill:none;stroke-width:2}
+</style></head><body>
+<div class="post">
+ <div class="wrap wl"><img src="../.cursor/projects/c-Users-Administrator-InstagramObjave/assets/image-a1e4b20e-0ba6-464f-8947-ae09fd0caa30.png"></div>
+ <div class="wrap wr"><img src="../.cursor/projects/c-Users-Administrator-InstagramObjave/assets/image-1d0ba992-fc44-4586-9c77-8659591c4b60.jpg"></div>
+ <div class="shade"></div>
+ <div class="top">
+  <div><div class="name">IGOR VIDA</div><div class="sub">Personalni treninzi u Bačkoj Topoli</div></div>
+  <div class="handle">@10vidai</div>
+ </div>
+ <div class="main">
+  <div class="bar"></div>
+  <h1>Treniraj kao profesionalac</h1>
+  <div class="cred">Diplomirani fudbalski trener sa UEFA licencom<br>Iskustvo u Superligi Srbije</div>
+  <div class="items"><div>Razvoj tehničkih elemenata</div><div>Razvoj motoričkih sposobnosti</div><div>Prevencija od povreda</div></div>
+ </div>
+ <div class="cta">
+  <div class="btn">ZAKAŽI TRENING</div>
+  <div class="when">Termini od sredine decembra &nbsp;•&nbsp; Zimski period (Decembar – Februar)</div>
+ </div>
+ <div class="foot">
+  <span><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Bačka Topola</span>
+  <span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14c3 0 5 2 5 5"/></svg>Za decu i mlade sportiste</span>
+  <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg>Tehnika, snaga, prevencija</span>
+ </div>
+</div></body></html>
+
+

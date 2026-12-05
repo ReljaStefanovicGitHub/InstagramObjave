@@ -1,0 +1,20 @@
+# Editor / OS
+.history/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets
+.env
+.env.*
+*.pem
+credentials.json
+
+# Node
+node_modules/
+
+# Lokalni podaci rezervacija (server piše ovde)
+zakazivanje/bookings.json
+
+# Cursor / IDE
+.cursor/
