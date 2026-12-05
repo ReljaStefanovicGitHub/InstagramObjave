@@ -2,7 +2,7 @@
 window.BOOKING_CONFIG = {
   brand: {
     name: "Igor Vida",
-    tagline: "Individualni treninzi u Bačkoj Topoli",
+    tagline: "",
     handle: "@10vidai",
     accent: "#2b6fd4",
     bg: "#07080b",
@@ -16,13 +16,13 @@ window.BOOKING_CONFIG = {
       "Individualni fudbalski treninzi u Bačkoj Topoli. UEFA licenca. Zakazivanje termina na sajtu ili telefonom 069 200 2320.",
     hero: {
       imageUrl: "images/igor-hero.jpg",
-      imageUrlMobile: "images/igor-portrait.png",
+      imageUrlMobile: "images/igor-hero.jpg",
       imageAlt: "Igor Vida — personalni trener",
       kicker: "Bačka Topola",
       badge: "Ujutru 8–10 · popodne 15–16 — termini po dogovoru.",
       headline: "Treniraj kao profesionalac",
       subline:
-        "Individualni fudbalski treninzi u Bačkoj Topoli. UEFA licenca, rad u Superligi Srbije.",
+        "UEFA licenca i iskustvo u Superligi Srbije. Individualni rad sa loptom — uzrast 6 do 18 godina.",
       period: "Prvi slobodni termini od sredine decembra. Posle prijave javljam se da potvrdim.",
       ctaBook: "Izaberite termin",
       ctaContact: "Pišite ili zovite",
@@ -30,7 +30,7 @@ window.BOOKING_CONFIG = {
     personalNote:
       "Zdravo, ja sam Igor. Termin možete izabrati u kalendaru ispod — cenu vidite kad kliknete na sat. "
       + "Ako vam je lakše, zovite 069 200 2320 ili pišite na Instagram.",
-    factLine: "UEFA licenca · iskustvo u Superligi · Bačka Topola",
+    factLine: "UEFA licenca · Superliga Srbije",
     sections: {
       rad: "Šta radimo na treningu",
       radDeck: "Tehnika, brzina i prevencija — u skladu sa uzrastom i nivoom deteta.",
@@ -63,7 +63,7 @@ window.BOOKING_CONFIG = {
     process: [
       {
         title: "1. Izaberete termin",
-        text: "U kalendaru na sajtu — za trening uživo u Bačkoj Topoli.",
+        text: "U kalendaru na sajtu birate slobodan sat.",
       },
       {
         title: "2. Potvrda",
@@ -71,7 +71,7 @@ window.BOOKING_CONFIG = {
       },
       {
         title: "3. Dolazak na trening",
-        text: "Plaćanje po dogovoru (gotovina ili uplata). Sat rada na terenu u Bačkoj Topoli.",
+        text: "Plaćanje po dogovoru (gotovina ili uplata). Trening traje oko sat vremena.",
       },
     ],
     ticket: {
@@ -84,10 +84,10 @@ window.BOOKING_CONFIG = {
   trainer: {
     title: "Ko sam",
     intro:
-      "Zovem se Igor Vida. Diplomirani sam fudbalski trener sa UEFA licencom i iskustvom u Superligi Srbije. Sa decom i mladima radim u Bačkoj Topoli — gotovo uvek individualno.",
+      "Zovem se Igor Vida. Diplomirani sam fudbalski trener sa UEFA licencom i iskustvom u Superligi Srbije. Sa decom i mladima radim individualno.",
     story:
       "Svakom detetu pristupam drugačije — uzrast, klub, karakter. Na treningu gledam šta konkretno treba da se popravi ili nauči, ne da se samo ispuni sat.",
-    credentials: ["UEFA licenca", "Superliga Srbije", "Bačka Topola"],
+    credentials: ["UEFA licenca", "Superliga Srbije", "Individualno"],
     focus: [
       "rad sa loptom — udarci, kontrola, primanje",
       "brzina i pokret, bez preterivanja",
@@ -104,7 +104,7 @@ window.BOOKING_CONFIG = {
       name: "Uživo",
       nameFull: "Dolazak na trening",
       desc:
-        "Bačka Topola, oko sat vremena. Cenu vidite u kalendaru kada izaberete termin. Način plaćanja dogovaramo pre dolaska.",
+        "Oko sat vremena na treningu. Cenu vidite u kalendaru kada izaberete termin. Plaćanje dogovaramo pre dolaska.",
       showPriceInTab: false,
       price: "2.000 RSD",
       priceNote: "po terminu",
@@ -150,7 +150,7 @@ window.BOOKING_CONFIG = {
   faq: [
     {
       q: "Koliko košta trening?",
-      a: "U kalendaru izaberete termin — tada se prikazuje cena (uživo u Bačkoj Topoli). Za mesečne pakete pišite ili zovite.",
+      a: "U kalendaru izaberete termin — tada se prikazuje cena. Za mesečne pakete pišite ili zovite.",
     },
     {
       q: "Koliko traje trening?",

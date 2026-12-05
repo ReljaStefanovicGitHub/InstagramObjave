@@ -38,7 +38,7 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     els.forEach((el, idx) => {
-      if(!el.dataset.revealDelay && el.closest(".hero-content")){
+      if(!el.dataset.revealDelay && el.closest(".hero-shell")){
         el.dataset.revealDelay = String(idx);
       }
       io.observe(el);

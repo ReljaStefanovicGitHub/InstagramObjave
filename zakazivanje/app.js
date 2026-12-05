@@ -190,12 +190,16 @@
   function applyHeroImage(){
     const H = C.site?.hero || {};
     const heroImg = $("heroImage");
-    const narrow = window.matchMedia("(max-width: 899px)").matches;
-    const url = narrow && H.imageUrlMobile ? H.imageUrlMobile : H.imageUrl;
-    if(heroImg && url){
+    const box = $("heroBg");
+    const url = H.imageUrl || H.imageUrlMobile;
+    if(!heroImg) return;
+    if(url){
       if(heroImg.getAttribute("src") !== url) heroImg.src = url;
       heroImg.alt = H.imageAlt || brand.name || "";
-      $("heroBg")?.classList.remove("hidden");
+      box?.classList.remove("hidden");
+      box?.closest(".hero-visual")?.classList.remove("hidden");
+    } else {
+      box?.classList.add("hidden");
     }
   }
 
@@ -213,8 +217,20 @@
     $("heroHeadline").textContent = H.headline || "";
     $("heroSub").textContent = H.subline || "";
     $("heroPeriod").textContent = H.period || "";
-    $("heroTag").textContent = brand.tagline || "";
-    $("heroHandle").textContent = brand.handle || "";
+    const handleEl = $("heroHandle");
+    const ig = (C.trainer?.instagram || (brand.handle || "").replace(/^@/, "")).trim();
+    if(handleEl){
+      if(ig){
+        handleEl.textContent = brand.handle || `@${ig}`;
+        handleEl.href = `https://instagram.com/${ig}`;
+        handleEl.target = "_blank";
+        handleEl.rel = "noopener noreferrer";
+        handleEl.classList.remove("hidden");
+      } else {
+        handleEl.textContent = "";
+        handleEl.classList.add("hidden");
+      }
+    }
     $("heroCtaBook").textContent = H.ctaBook || "Zakaži";
     $("heroCtaContact").textContent = H.ctaContact || "Kontakt";
     const Tix = S.ticket || {};

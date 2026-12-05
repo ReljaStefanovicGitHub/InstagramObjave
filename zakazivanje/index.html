@@ -38,19 +38,26 @@
   <main>
     <section class="hero" id="pocetna" aria-labelledby="heroHeadline">
       <div class="hero-shell">
-        <div class="hero-content">
+        <div class="hero-intro">
           <p class="hero-kicker reveal" data-reveal id="heroKicker"></p>
           <h1 class="hero-title reveal" data-reveal id="heroHeadline"></h1>
           <p class="hero-lead reveal" data-reveal id="heroSub"></p>
           <p class="hero-badge reveal" data-reveal id="heroBadge"></p>
           <p class="hero-period reveal" data-reveal id="heroPeriod"></p>
+        </div>
+        <div class="hero-visual reveal" data-reveal>
+          <figure class="hero-frame" id="heroBg">
+            <img class="hero-photo-img" id="heroImage" src="" alt="" width="768" height="1344" decoding="async" fetchpriority="high">
+          </figure>
+        </div>
+        <div class="hero-bottom">
           <div class="hero-actions reveal" data-reveal>
             <a class="btn btn-solid btn-lg" href="#rezervacija" id="heroCtaBook"></a>
             <a class="btn btn-line btn-lg" href="#kontakt" id="heroCtaContact"></a>
           </div>
           <p class="hero-trust reveal" data-reveal id="factLine"></p>
           <p class="hero-foot reveal" data-reveal>
-            <span id="heroTag"></span><span class="hero-dot">·</span><span id="heroHandle"></span>
+            <a id="heroHandle" href="#kontakt" class="hero-handle"></a>
           </p>
           <aside class="hero-panel reveal" data-reveal aria-label="Brza rezervacija">
             <div class="hero-panel-text">
@@ -59,11 +66,6 @@
             </div>
             <a class="btn btn-solid" href="#rezervacija" id="ticketCta"></a>
           </aside>
-        </div>
-        <div class="hero-visual reveal" data-reveal>
-          <figure class="hero-frame" id="heroBg">
-            <img class="hero-photo-img" id="heroImage" src="" alt="" width="900" height="1100" decoding="async" fetchpriority="high">
-          </figure>
         </div>
       </div>
     </section>
